@@ -232,7 +232,7 @@
                           @reorder="handleTabReorder"
                           @click="appStore.activeTab = tab.id"
                         >
-                          {{ tab.name }}
+                          <span class="tab-title" :title="tab.name">{{ tab.name }}</span>
                         </DraggableTab>
                       </template>
                       <SplitTerminalTab
@@ -1723,7 +1723,7 @@ body.is-tool-dock-resizing .app-tool-dock-resizer::after {
   height: 100%;
   display: flex;
   flex-direction: column;
-  --el-tabs-header-height: 44px;
+  --el-tabs-header-height: 38px;
 }
 
 .premium-tabs :deep(.el-tabs__header) {
@@ -1740,9 +1740,12 @@ body.is-tool-dock-resizing .app-tool-dock-resizer::after {
 }
 
 .premium-tabs :deep(.el-tabs__item) {
-  height: 44px;
-  line-height: 44px;
-  padding: 0 var(--spacing-lg);
+  /* 像浏览器标签一样：按可用宽度 ÷ 标签数等分（88–180px，标题省略），最窄仍放不下时才出现滚动箭头 */
+  flex: none;
+  width: clamp(88px, calc(100cqw / var(--tab-count, 1) - 2px), 180px);
+  height: 38px;
+  line-height: 38px;
+  padding: 0 12px;
   border: none !important;
   color: var(--text-secondary);
   font-size: var(--text-sm);
@@ -1752,13 +1755,13 @@ body.is-tool-dock-resizing .app-tool-dock-resizer::after {
     background-color var(--transition-fast);
   background: transparent;
   position: relative;
-  margin-right: 4px;
+  margin-right: 2px;
   border-radius: var(--radius-md) var(--radius-md) 0 0;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-width: 0;
-  max-width: 220px;
+  min-width: 88px;
+  max-width: 180px;
   box-sizing: border-box;
   overflow: hidden;
 }
@@ -1793,13 +1796,59 @@ body.is-tool-dock-resizing .app-tool-dock-resizer::after {
 .premium-tabs :deep(.el-tabs__item.is-closable),
 .premium-tabs :deep(.el-tabs__item.is-active.is-closable),
 .premium-tabs :deep(.el-tabs__item.is-closable:hover) {
-  padding-left: var(--spacing-lg) !important;
-  padding-right: var(--spacing-md) !important;
+  padding-left: 12px !important;
+  padding-right: 8px !important;
 }
 
 .premium-tabs :deep(.el-tabs__item .draggable-tab) {
   flex: 1 1 auto;
   min-width: 0;
+}
+
+/* 标签宽度按可用宽度计算：滚动区是尺寸容器，:has() 统计标签数量（超过 12 个时已经是最小宽度） */
+.premium-tabs :deep(.el-tabs__nav-scroll) {
+  container-type: inline-size;
+}
+
+.premium-tabs :deep(.el-tabs__nav:has(> .el-tabs__item:nth-child(2))) {
+  --tab-count: 2;
+}
+.premium-tabs :deep(.el-tabs__nav:has(> .el-tabs__item:nth-child(3))) {
+  --tab-count: 3;
+}
+.premium-tabs :deep(.el-tabs__nav:has(> .el-tabs__item:nth-child(4))) {
+  --tab-count: 4;
+}
+.premium-tabs :deep(.el-tabs__nav:has(> .el-tabs__item:nth-child(5))) {
+  --tab-count: 5;
+}
+.premium-tabs :deep(.el-tabs__nav:has(> .el-tabs__item:nth-child(6))) {
+  --tab-count: 6;
+}
+.premium-tabs :deep(.el-tabs__nav:has(> .el-tabs__item:nth-child(7))) {
+  --tab-count: 7;
+}
+.premium-tabs :deep(.el-tabs__nav:has(> .el-tabs__item:nth-child(8))) {
+  --tab-count: 8;
+}
+.premium-tabs :deep(.el-tabs__nav:has(> .el-tabs__item:nth-child(9))) {
+  --tab-count: 9;
+}
+.premium-tabs :deep(.el-tabs__nav:has(> .el-tabs__item:nth-child(10))) {
+  --tab-count: 10;
+}
+.premium-tabs :deep(.el-tabs__nav:has(> .el-tabs__item:nth-child(11))) {
+  --tab-count: 11;
+}
+.premium-tabs :deep(.el-tabs__nav:has(> .el-tabs__item:nth-child(12))) {
+  --tab-count: 12;
+}
+
+.premium-tabs :deep(.tab-title) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .app-main.is-width-locked {
