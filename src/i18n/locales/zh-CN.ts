@@ -246,6 +246,10 @@ export default {
     hideSessions: '隐藏会话列表'
   },
 
+  lockScreen: {
+    sessionsOpen: '{count} 个会话在后台保持打开',
+    noSessions: '没有打开的会话'
+  },
   workspace: {
     auroraTitle: '连接中心',
     savedHosts: '已保存主机',

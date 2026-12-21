@@ -76,17 +76,17 @@ const useLogo = computed(() => props.name === 'brand' && LOGO_FAMILIES.includes(
 [data-family='modern'][data-glyph='workflows'] { color: #6366f1; }
 [data-family='modern'][data-glyph='keys'] { color: #e11d48; }
 [data-family='modern']:is([data-glyph='logs'], [data-glyph='settings'], [data-glyph='about']) { color: #64748b; }
-:global(:root.dark) [data-family='modern'][data-glyph='sessions'] { color: #60a5fa; }
-:global(:root.dark) [data-family='modern'][data-glyph='templates'] { color: #a78bfa; }
-:global(:root.dark) [data-family='modern'][data-glyph='sftp'] { color: #f59e0b; }
-:global(:root.dark) [data-family='modern'][data-glyph='port-forward'] { color: #2dd4bf; }
-:global(:root.dark) [data-family='modern'][data-glyph='snippets'] { color: #e879f9; }
-:global(:root.dark) [data-family='modern'][data-glyph='lazy-scripts'] { color: #fb923c; }
-:global(:root.dark) [data-family='modern'][data-glyph='statistics'] { color: #4ade80; }
-:global(:root.dark) [data-family='modern'][data-glyph='tasks'] { color: #38bdf8; }
-:global(:root.dark) [data-family='modern'][data-glyph='workflows'] { color: #818cf8; }
-:global(:root.dark) [data-family='modern'][data-glyph='keys'] { color: #fb7185; }
-:global(:root.dark) [data-family='modern']:is([data-glyph='logs'], [data-glyph='settings'], [data-glyph='about']) { color: #94a3b8; }
+:root.dark [data-family='modern'][data-glyph='sessions'] { color: #60a5fa; }
+:root.dark [data-family='modern'][data-glyph='templates'] { color: #a78bfa; }
+:root.dark [data-family='modern'][data-glyph='sftp'] { color: #f59e0b; }
+:root.dark [data-family='modern'][data-glyph='port-forward'] { color: #2dd4bf; }
+:root.dark [data-family='modern'][data-glyph='snippets'] { color: #e879f9; }
+:root.dark [data-family='modern'][data-glyph='lazy-scripts'] { color: #fb923c; }
+:root.dark [data-family='modern'][data-glyph='statistics'] { color: #4ade80; }
+:root.dark [data-family='modern'][data-glyph='tasks'] { color: #38bdf8; }
+:root.dark [data-family='modern'][data-glyph='workflows'] { color: #818cf8; }
+:root.dark [data-family='modern'][data-glyph='keys'] { color: #fb7185; }
+:root.dark [data-family='modern']:is([data-glyph='logs'], [data-glyph='settings'], [data-glyph='about']) { color: #94a3b8; }
 /* 简洁：更细的线条，紧凑列表里不显得笨重 */
 [data-family='terminal'] {
   stroke-width: 1.6;

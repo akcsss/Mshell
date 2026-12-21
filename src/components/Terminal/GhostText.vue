@@ -60,7 +60,7 @@ const overlayStyle = computed(() => ({
 }
 
 /* 深色模式 */
-:global(.dark) .ghost-text {
+.dark .ghost-text {
   color: rgba(148, 163, 184, 0.4);
 }
 </style>

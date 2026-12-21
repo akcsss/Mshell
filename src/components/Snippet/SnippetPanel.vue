@@ -1018,7 +1018,7 @@ const resetForm = () => {
 }
 
 /* 深色模式下的代码颜色 */
-:global(.dark) .command-block code {
+.dark .command-block code {
   color: #60a5fa;
 }
 
@@ -1127,7 +1127,7 @@ const resetForm = () => {
 }
 
 /* 深色模式下的代码颜色 */
-:global(.dark) .command-preview code {
+.dark .command-preview code {
   color: #60a5fa;
 }
 

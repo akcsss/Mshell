@@ -2,7 +2,7 @@
   <el-config-provider :locale="elementLocale">
     <div id="app">
     <!-- 锁定屏幕 -->
-    <LockScreen v-if="isLocked" @unlock="handleUnlock" />
+    <LockScreen v-if="isLocked" :open-sessions="appStore.tabs.length" @unlock="handleUnlock" />
 
     <div class="app-layout" :class="{ 'zen-tools': zenTools, 'zen-focus': focused }" v-show="lockStatusReady && !isLocked">
       <Sidebar :compact="currentAppearance === 'orbit' && inTerminal" v-show="!zen || (navigationMode !== 'auto' && !focused)" @menu-select="handleMenuSelect" @about-select="handleAboutSelect" />
@@ -1675,7 +1675,7 @@ body,
 }
 
 .app-tool-dock-resizer:hover::after,
-:global(body.is-tool-dock-resizing) .app-tool-dock-resizer::after {
+body.is-tool-dock-resizing .app-tool-dock-resizer::after {
   background: var(--primary-color);
   box-shadow: 0 0 0 2px rgba(var(--primary-color-rgb), 0.14);
 }

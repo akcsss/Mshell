@@ -3111,7 +3111,7 @@ defineExpose({
   border: 1px solid var(--border-color);
 }
 
-:global(.dark) .snippet-command {
+.dark .snippet-command {
   color: #60a5fa;
 }
 

@@ -246,6 +246,10 @@ export default {
     hideSessions: 'Hide session list'
   },
 
+  lockScreen: {
+    sessionsOpen: '{count} sessions kept open in the background',
+    noSessions: 'No open sessions'
+  },
   workspace: {
     auroraTitle: 'Connection hub',
     savedHosts: 'Saved hosts',
